@@ -281,6 +281,7 @@ struct HouseExteriorWmoDataEntry
     int32 Flags;
     int32 Field_003;
     int32 Field_004;
+    int32 Field_005;
 };
 
 struct HouseDecorThemeSetEntry

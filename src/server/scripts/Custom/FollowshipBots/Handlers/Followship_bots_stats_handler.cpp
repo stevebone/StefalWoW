@@ -98,8 +98,8 @@ namespace FSBStats
         
         // Get HP per stamina ratio from game table (varies by level)
         float hpPerStamina = 10.0f;
-        if (GtHpPerStaEntry const* hpBase = sHpPerStaGameTable.GetRow(level))
-            hpPerStamina = hpBase->Health;
+        if (PlayerExpectedStatEntry const* playerExpectedStat = DB2Manager::GetPlayerExpectedStat(tcClass, level))
+            hpPerStamina = playerExpectedStat->HPPerStamina;
 
         // Calculate health bonus from stamina (same as Player::GetHealthBonusFromStamina)
         float healthFromStamina = stamina * hpPerStamina;

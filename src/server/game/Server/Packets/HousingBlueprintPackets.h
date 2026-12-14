@@ -124,7 +124,7 @@ namespace WorldPackets::Housing
     class HousingBlueprintCollection final : public ServerPacket
     {
     public:
-        HousingBlueprintCollection() : ServerPacket(SMSG_HOUSING_BLUEPRINT_COLLECTION) { }
+        HousingBlueprintCollection() : ServerPacket(SMSG_HOUSING_BLUEPRINT_GET_RESPONSE) { }
         WorldPacket const* Write() override;
 
         uint8 Result = 0;
@@ -189,7 +189,7 @@ namespace WorldPackets::Housing
     class HousingBlueprintContents final : public ServerPacket
     {
     public:
-        HousingBlueprintContents() : ServerPacket(SMSG_HOUSING_BLUEPRINT_CONTENTS) { }
+        HousingBlueprintContents() : ServerPacket(SMSG_HOUSING_BLUEPRINT_CHECK_RESPONSE) { }
         WorldPacket const* Write() override;
 
         uint8 Result = 0;

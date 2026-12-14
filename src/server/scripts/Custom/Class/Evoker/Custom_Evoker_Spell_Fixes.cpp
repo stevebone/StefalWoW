@@ -349,52 +349,6 @@ namespace Scripts::Custom::Evoker
         }
     };
 
-    // 358385 - Landslide
-    class spell_evo_landslide : public SpellScript
-    {
-        bool Validate(SpellInfo const* /*spellInfo*/) override
-        {
-            return ValidateSpellInfo({ Spells::spell_evoker_landslide_root });
-        }
-
-        void HandleCast()
-        {
-            Unit* caster = GetCaster();
-            WorldLocation const* dest = GetExplTargetDest();
-            if (!dest)
-                return;
-
-            float dist = caster->GetExactDist(*dest);
-            if (dist < 0.5f)
-                return;
-
-            float angle = std::atan2(dest->GetPositionY() - caster->GetPositionY(), dest->GetPositionX() - caster->GetPositionX());
-
-            // 355689 EFFECT_0 TargetBRadius = 6y, so space casts ~6y apart to fill the path
-            static constexpr float SPACING = 6.0f;
-            int32 numCasts = std::max(1, static_cast<int32>(dist / SPACING));
-            float stepX = (dest->GetPositionX() - caster->GetPositionX()) / dist * SPACING;
-            float stepY = (dest->GetPositionY() - caster->GetPositionY()) / dist * SPACING;
-            float stepZ = (dest->GetPositionZ() - caster->GetPositionZ()) / dist * SPACING;
-
-            for (int32 i = 1; i <= numCasts; ++i)
-            {
-                float x = caster->GetPositionX() + stepX * i;
-                float y = caster->GetPositionY() + stepY * i;
-                float z = caster->GetPositionZ() + stepZ * i;
-
-                caster->CastSpell(Position(x, y, z, angle), Spells::spell_evoker_landslide_root,
-                    CastSpellExtraArgs(TRIGGERED_IGNORE_CAST_IN_PROGRESS | TRIGGERED_DONT_REPORT_CAST_ERROR)
-                    .SetTriggeringSpell(GetSpell()));
-            }
-        }
-
-        void Register() override
-        {
-            AfterCast += SpellCastFn(spell_evo_landslide::HandleCast);
-        }
-    };
-
     // 357212 - Pyre damage
     class spell_evo_pyre_damage : public SpellScript
     {
@@ -675,7 +629,6 @@ void AddSC_custom_evoker_spell_fixes()
     RegisterSpellScript(spell_evo_eternity_surge);
     RegisterSpellScript(spell_evo_eternity_surge_base);
     RegisterSpellScript(spell_evo_eternity_surge_damage);
-    RegisterSpellScript(spell_evo_landslide);
     RegisterSpellScript(spell_evo_pyre_damage);
     RegisterSpellScript(spell_evo_risen_fury);
     RegisterSpellScript(spell_evo_rising_fury);

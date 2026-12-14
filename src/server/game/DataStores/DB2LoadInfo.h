@@ -402,16 +402,17 @@ struct HouseLevelDataLoadInfo
 
 struct HouseExteriorWmoDataLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[5] =
+    static constexpr DB2FieldMeta Fields[6] =
     {
         { .IsSigned = false, .Type = FT_STRING, .Name = "Name" },
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Flags" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Field_003" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Field_004" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "Field_005" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 5, &HouseExteriorWmoDataMeta::Instance, HOTFIX_SEL_HOUSE_EXTERIOR_WMO_DATA };
+    static constexpr DB2LoadInfo Instance{ Fields, 6, &HouseExteriorWmoDataMeta::Instance, HOTFIX_SEL_HOUSE_EXTERIOR_WMO_DATA };
 };
 
 struct HouseDecorThemeSetLoadInfo
