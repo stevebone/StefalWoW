@@ -37,7 +37,6 @@
 #include "Util.h"
 #include "WaypointDefines.h"
 #include "WaypointManager.h"
-#include "advstd.h"
 #include <algorithm>
 
 #define TC_SAI_IS_BOOLEAN_VALID(e, value) \
@@ -2093,7 +2092,7 @@ bool SmartAIMgr::IsEventValid(SmartScriptHolder& e)
                         return false;
                     }
 
-                    if (!advstd::ranges::contains(InventoryTypesEquipable, dbcItem->InventoryType))
+                    if (!std::ranges::contains(InventoryTypesEquipable, dbcItem->InventoryType))
                     {
                         TC_LOG_ERROR("sql.sql", "SmartScript: SMART_ACTION_EQUIP uses item {} (slot {}) not equipable in a hand for creature {}, skipped.", itemEntry, slot, e.entryOrGuid);
                         return false;

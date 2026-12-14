@@ -346,11 +346,13 @@ ByteBuffer& operator<<(ByteBuffer& data, EnumCharactersResult::CharacterInfoBasi
     data << int32(charInfo.TimerunningSeasonID);
     data << uint32(charInfo.OverrideSelectScreenFileDataID);
     data << uint32(charInfo.RealmQueue);
+    data << int32(charInfo.SuperDistrictID);
 
     for (ChrCustomizationChoice const& customization : charInfo.Customizations)
         data << customization;
 
     data << SizedString::BitsSize<6>(charInfo.Name);
+    data << SizedString::BitsSize<6>(charInfo.Surname);
     data << Bits<1>(charInfo.FirstLogin);
     data << Bits<1>(charInfo.RealmInfoFound);
     data << Bits<1>(charInfo.IsRealmOffline);
@@ -358,6 +360,7 @@ ByteBuffer& operator<<(ByteBuffer& data, EnumCharactersResult::CharacterInfoBasi
     data.FlushBits();
 
     data << SizedString::Data(charInfo.Name);
+    data << SizedString::Data(charInfo.Surname);
 
     return data;
 }
@@ -511,6 +514,9 @@ WorldPacket const* EnumCharactersResult::Write()
     _worldPacket << Bits<1>(IsAccountLapsedPlayer);
     _worldPacket << OptionalInit(ClassDisableMask);
     _worldPacket << Bits<1>(ForceCharacterListSort);
+    _worldPacket << Bits<1>(SDModelsEnabled);
+    _worldPacket << Bits<1>(IsPreferredLocality);
+    _worldPacket << Bits<1>(ShowSubscriptionInterstitial);
     _worldPacket << Size<uint32>(Characters);
     _worldPacket << Size<uint32>(RegionwideCharacters);
     _worldPacket << int32(MaxCharacterLevel);
@@ -547,8 +553,10 @@ void CheckCharacterNameAvailability::Read()
 {
     _worldPacket >> SequenceIndex;
     _worldPacket >> SizedString::BitsSize<6>(Name);
+    _worldPacket >> SizedString::BitsSize<9>(Surname);
 
     _worldPacket >> SizedString::Data(Name);
+    _worldPacket >> SizedString::Data(Surname);
 }
 
 WorldPacket const* CheckCharacterNameAvailabilityResult::Write()
@@ -564,18 +572,18 @@ void CreateCharacter::Read()
     CreateInfo = std::make_shared<CharacterCreateInfo>();
 
     _worldPacket >> SizedString::BitsSize<6>(CreateInfo->Name);
-    _worldPacket >> OptionalInit(CreateInfo->TemplateSet);
     _worldPacket >> Bits<1>(CreateInfo->IsTrialBoost);
     _worldPacket >> Bits<1>(CreateInfo->UseNPE);
     _worldPacket >> Bits<1>(CreateInfo->HardcoreSelfFound);
+    _worldPacket >> SizedString::BitsSize<9>(CreateInfo->Surname);
     _worldPacket >> CreateInfo->Race;
     _worldPacket >> CreateInfo->Class;
     _worldPacket >> CreateInfo->Sex;
     _worldPacket >> Size<uint32>(CreateInfo->Customizations);
+    _worldPacket >> CreateInfo->TemplateSet;
     _worldPacket >> CreateInfo->TimerunningSeasonID;
     _worldPacket >> SizedString::Data(CreateInfo->Name);
-    if (CreateInfo->TemplateSet)
-        _worldPacket >> *CreateInfo->TemplateSet;
+    _worldPacket >> SizedString::Data(CreateInfo->Surname);
 
     for (ChrCustomizationChoice& customization : CreateInfo->Customizations)
         _worldPacket >> customization;
@@ -609,8 +617,10 @@ void CharacterRenameRequest::Read()
 
     _worldPacket >> RenameInfo->Guid;
     _worldPacket >> SizedString::BitsSize<6>(RenameInfo->NewName);
+    _worldPacket >> SizedString::BitsSize<6>(RenameInfo->NewSurname);
 
     _worldPacket >> SizedString::Data(RenameInfo->NewName);
+    _worldPacket >> SizedString::Data(RenameInfo->NewSurname);
 }
 
 WorldPacket const* CharacterRenameResult::Write()
@@ -618,12 +628,14 @@ WorldPacket const* CharacterRenameResult::Write()
     _worldPacket << uint32(Result);
     _worldPacket << OptionalInit(Guid);
     _worldPacket << SizedString::BitsSize<6>(Name);
+    _worldPacket << SizedString::BitsSize<9>(Surname);
     _worldPacket.FlushBits();
 
     if (Guid)
         _worldPacket << *Guid;
 
     _worldPacket << SizedString::Data(Name);
+    _worldPacket << SizedString::Data(Surname);
 
     return &_worldPacket;
 }
@@ -639,7 +651,9 @@ void CharCustomize::Read()
         _worldPacket >> customization;
 
     _worldPacket >> SizedString::BitsSize<6>(CustomizeInfo->CharName);
+    _worldPacket >> SizedString::BitsSize<9>(CustomizeInfo->Surname);
     _worldPacket >> SizedString::Data(CustomizeInfo->CharName);
+    _worldPacket >> SizedString::Data(CustomizeInfo->Surname);
 
     SortCustomizations(CustomizeInfo->Customizations);
 }
@@ -650,6 +664,7 @@ CharCustomizeSuccess::CharCustomizeSuccess(CharCustomizeInfo const* info)
     CharGUID = info->CharGUID;
     SexID = info->SexID;
     CharName = info->CharName;
+    Surname = info->Surname;
 }
 
 WorldPacket const* CharCustomizeSuccess::Write()
@@ -661,9 +676,11 @@ WorldPacket const* CharCustomizeSuccess::Write()
         _worldPacket << customization;
 
     _worldPacket << SizedString::BitsSize<6>(CharName);
+    _worldPacket << SizedString::BitsSize<9>(Surname);
     _worldPacket.FlushBits();
 
     _worldPacket << SizedString::Data(CharName);
+    _worldPacket << SizedString::Data(Surname);
 
     return &_worldPacket;
 }
@@ -682,12 +699,14 @@ void CharRaceOrFactionChange::Read()
 
     _worldPacket >> Bits<1>(RaceOrFactionChangeInfo->FactionChange);
     _worldPacket >> SizedString::BitsSize<6>(RaceOrFactionChangeInfo->Name);
+    _worldPacket >> SizedString::BitsSize<9>(RaceOrFactionChangeInfo->Surname);
     _worldPacket >> RaceOrFactionChangeInfo->Guid;
     _worldPacket >> RaceOrFactionChangeInfo->SexID;
     _worldPacket >> RaceOrFactionChangeInfo->RaceID;
     _worldPacket >> RaceOrFactionChangeInfo->InitialRaceID;
     _worldPacket >> Size<uint32>(RaceOrFactionChangeInfo->Customizations);
     _worldPacket >> SizedString::Data(RaceOrFactionChangeInfo->Name);
+    _worldPacket >> SizedString::Data(RaceOrFactionChangeInfo->Surname);
     for (ChrCustomizationChoice& customization : RaceOrFactionChangeInfo->Customizations)
         _worldPacket >> customization;
 
@@ -704,10 +723,12 @@ WorldPacket const* CharFactionChangeResult::Write()
     if (Display)
     {
         _worldPacket << SizedString::BitsSize<6>(Display->Name);
+        _worldPacket << SizedString::BitsSize<9>(Display->Surname);
         _worldPacket << uint8(Display->SexID);
         _worldPacket << uint8(Display->RaceID);
         _worldPacket << Size<uint32>(*Display->Customizations);
         _worldPacket << SizedString::Data(Display->Name);
+        _worldPacket << SizedString::Data(Display->Surname);
         for (ChrCustomizationChoice customization : *Display->Customizations)
             _worldPacket << customization;
     }
@@ -725,9 +746,11 @@ WorldPacket const* GenerateRandomCharacterNameResult::Write()
 {
     _worldPacket << Bits<1>(Success);
     _worldPacket << SizedString::BitsSize<6>(Name);
+    _worldPacket << SizedString::BitsSize<9>(Surname);
     _worldPacket.FlushBits();
 
     _worldPacket << SizedString::Data(Name);
+    _worldPacket << SizedString::Data(Surname);
 
     return &_worldPacket;
 }
@@ -752,6 +775,7 @@ void UndeleteCharacter::Read()
 
     _worldPacket >> UndeleteInfo->ClientToken;
     _worldPacket >> UndeleteInfo->CharacterGuid;
+    _worldPacket >> Bits<1>(ShouldLoadData);
 }
 
 WorldPacket const* UndeleteCharacterResponse::Write()
@@ -787,6 +811,7 @@ WorldPacket const* LoginVerifyWorld::Write()
     _worldPacket << int32(MapID);
     _worldPacket << Pos;
     _worldPacket << uint32(Reason);
+    _worldPacket << uint32(ServerID);
 
     return &_worldPacket;
 }
@@ -963,10 +988,16 @@ void SetPlayerDeclinedNames::Read()
     _worldPacket >> Player;
 
     for (uint8 i = 0; i < MAX_DECLINED_NAME_CASES; ++i)
+    {
         _worldPacket >> SizedString::BitsSize<7>(DeclinedNames.name[i]);
+        _worldPacket >> SizedString::BitsSize<7>(DeclinedSurname.name[i]);
+    }
 
     for (uint8 i = 0; i < MAX_DECLINED_NAME_CASES; ++i)
+    {
         _worldPacket >> SizedString::Data(DeclinedNames.name[i]);
+        _worldPacket >> SizedString::Data(DeclinedSurname.name[i]);
+    }
 }
 
 WorldPacket const * SetPlayerDeclinedNamesResult::Write()
