@@ -180,7 +180,7 @@ namespace Scripts::Custom::Evoker
             float distance = caster->GetExactDist2d(dest.GetPositionX(), dest.GetPositionY());
             Milliseconds travelMs{ uint32((distance / Speed) * 1000.0f) };
 
-            caster->m_Events.AddEventAtOffset([caster, dest]()
+            caster->m_Events.AddEventAtOffset([caster, dest, Speed]()
                 {
                     if (caster->IsAlive())
                         caster->GetMotionMaster()->MoveCharge(EVENT_CHARGE, dest, Speed);
