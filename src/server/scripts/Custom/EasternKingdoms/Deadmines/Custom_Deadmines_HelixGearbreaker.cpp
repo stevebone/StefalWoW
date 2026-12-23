@@ -304,7 +304,7 @@ namespace Scripts::EasternKingdoms::Deadmines
                     break;
                 case Events::OafCharge2:
                     if (Creature* chargeBunny = me->GetMap()->GetCreatureBySpawnId(CreatureSpawns::OafChargePosition))
-                        me->GetMotionMaster()->MoveCharge(chargeBunny->GetPositionX(), chargeBunny->GetPositionY(), chargeBunny->GetPositionZ(), 42.0f, 2);
+                        me->GetMotionMaster()->MoveCharge(2, chargeBunny->GetPosition(), 42.0f);
                     break;
 
                 case Events::OafCharge3:

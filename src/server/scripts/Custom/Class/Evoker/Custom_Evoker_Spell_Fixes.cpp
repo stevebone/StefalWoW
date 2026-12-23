@@ -183,7 +183,7 @@ namespace Scripts::Custom::Evoker
             caster->m_Events.AddEventAtOffset([caster, dest]()
                 {
                     if (caster->IsAlive())
-                        caster->GetMotionMaster()->MoveCharge(dest.GetPositionX(), dest.GetPositionY(), dest.GetPositionZ(), Speed, EVENT_CHARGE);
+                        caster->GetMotionMaster()->MoveCharge(EVENT_CHARGE, dest, Speed);
                 }, 800ms);
 
             caster->m_Events.AddEventAtOffset([caster]()
