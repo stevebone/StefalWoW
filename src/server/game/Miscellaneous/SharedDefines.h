@@ -831,7 +831,7 @@ enum SpellAttr10 : uint32
     SPELL_ATTR10_UNK6                            = 0x00000040, // TITLE Unknown attribute 6@Attr10
     SPELL_ATTR10_TELEPORT_PLAYER                 = 0x00000080, // TITLE Ignore instance lock and farm limit on teleport
     SPELL_ATTR10_UNK8                            = 0x00000100, // TITLE Unknown attribute 8@Attr10
-    SPELL_ATTR10_UNK9                            = 0x00000200, // TITLE Unknown attribute 9@Attr10
+    SPELL_ATTR10_CHARGE_JUMPCHARGE_USE_ABSOLUTE_SPEED               = 0x00000200, // TITLE Charge/JumpCharge - use absolute speed DESCRIPTION EffectAmplitude is raw movement speed instead of a multiplier of the caster's base speed
     SPELL_ATTR10_UNK10                           = 0x00000400, // TITLE Unknown attribute 10@Attr10
     SPELL_ATTR10_HERB_GATHERING_MINING           = 0x00000800, // TITLE Lock chest at precast
     SPELL_ATTR10_USE_SPELL_BASE_LEVEL_FOR_SCALING= 0x00001000, // TITLE Use Spell Base Level For Scaling
@@ -870,12 +870,12 @@ enum SpellAttr11 : uint32
     SPELL_ATTR11_UNK8                            = 0x00000100, // TITLE Unknown attribute 8@Attr11
     SPELL_ATTR11_IGNORE_SPELLCAST_OVERRIDE_SHAPESHIFT_REQUIREMENTS  = 0x00000200, // TITLE Ignore Spellcast Override Shapeshift Requirements
     SPELL_ATTR11_UNK10                           = 0x00000400, // TITLE Unknown attribute 10@Attr11
-    SPELL_ATTR11_NOT_USABLE_IN_INSTANCES         = 0x00000800, // TITLE Not in Instances
+    SPELL_ATTR11_NOT_IN_INSTANCES                                   = 0x00000800, // TITLE Not in Instances
     SPELL_ATTR11_UNK12                           = 0x00001000, // TITLE Unknown attribute 12@Attr11
     SPELL_ATTR11_UNK13                           = 0x00002000, // TITLE Unknown attribute 13@Attr11
     SPELL_ATTR11_CAN_ASSIST_UNINTERACTIBLE                          = 0x00004000, // TITLE Can Assist Uninteractible
     SPELL_ATTR11_UNK15                           = 0x00008000, // TITLE Unknown attribute 15@Attr11
-    SPELL_ATTR11_NOT_USABLE_IN_CHALLENGE_MODE    = 0x00010000, // TITLE Not in Mythic+ Mode (Challenge Mode)
+    SPELL_ATTR11_NOT_IN_MYTHIC_PLUS_MODE_CHALLENGE_MODE             = 0x00010000, // TITLE Not in Mythic+ Mode (Challenge Mode)
     SPELL_ATTR11_UNK17                           = 0x00020000, // TITLE Unknown attribute 17@Attr11
     SPELL_ATTR11_IGNORE_CASTER_ABSORB_MODIFIERS                     = 0x00040000, // TITLE Ignore Caster Absorb Modifiers
     SPELL_ATTR11_IGNORE_TARGET_ABSORB_MODIFIERS                     = 0x00080000, // TITLE Ignore Target Absorb Modifiers
@@ -913,10 +913,10 @@ enum SpellAttr12 : uint32
     SPELL_ATTR12_UNK14                           = 0x00004000, // TITLE Unknown attribute 14@Attr12
     SPELL_ATTR12_UNK15                           = 0x00008000, // TITLE Unknown attribute 15@Attr12
     SPELL_ATTR12_UNK16                           = 0x00010000, // TITLE Unknown attribute 16@Attr12
-    SPELL_ATTR12_UNK17                           = 0x00020000, // TITLE Unknown attribute 17@Attr12
+    SPELL_ATTR12_NOT_IN_PROVING_GROUNDS                             = 0x00020000, // TITLE Not In Proving Grounds
     SPELL_ATTR12_UNK18                           = 0x00040000, // TITLE Unknown attribute 18@Attr12
     SPELL_ATTR12_UNK19                           = 0x00080000, // TITLE Unknown attribute 19@Attr12
-    SPELL_ATTR12_UNK20                           = 0x00100000, // TITLE Unknown attribute 20@Attr12
+    SPELL_ATTR12_ALLOW_DURING_SPELL_OVERRIDE                        = 0x00100000, // TITLE Allow during spell override
     SPELL_ATTR12_USE_FLOAT_VALUES_FOR_SCALING_AMOUNTS               = 0x00200000, // TITLE Use float values for scaling amounts
     SPELL_ATTR12_UNK22                           = 0x00400000, // TITLE Unknown attribute 22@Attr12
     SPELL_ATTR12_START_COOLDOWN_ON_CAST_START    = 0x00800000, // TITLE Trigger Cooldown On Spell Start
@@ -1045,7 +1045,7 @@ enum SpellAttr15 : uint32
 enum SpellAttr16 : uint32
 {
     SPELL_ATTR16_UNK0                            = 0x00000001, // TITLE Unknown attribute 0@Attr16
-    SPELL_ATTR16_UNK1                            = 0x00000002, // TITLE Unknown attribute 1@Attr16
+    SPELL_ATTR16_DEADLY                                             = 0x00000002, // TITLE Deadly (client only) DESCRIPTION Damage is marked deadly in client damage events
     SPELL_ATTR16_UNK2                            = 0x00000004, // TITLE Unknown attribute 2@Attr16
     SPELL_ATTR16_UNK3                            = 0x00000008, // TITLE Unknown attribute 3@Attr16
     SPELL_ATTR16_UNK4                            = 0x00000010, // TITLE Unknown attribute 4@Attr16
@@ -3587,7 +3587,7 @@ enum TextEmotes
     TEXT_EMOTE_LEAN                 = 633,
 };
 
-// Emotes.db2 (12.0.7.68453)
+// Emotes.db2 (12.1.5.70961)
 // EnumUtils: DESCRIBE THIS
 enum Emote : uint32
 {
@@ -3811,7 +3811,6 @@ enum Emote : uint32
     EMOTE_ONESHOT_FLYCOMBATWOUND                 = 552,
     EMOTE_ONESHOT_MOUNTSELFSPECIAL               = 553,
     EMOTE_ONESHOT_ATTACKUNARMED_NOSOUND          = 554,
-    EMOTE_STATE_WOUNDCRITICAL_DOESNT_WORK        = 555,
     EMOTE_ONESHOT_ATTACK1H_NO_SOUND              = 556,
     EMOTE_STATE_MOUNT_SELF_IDLE                  = 557,
     EMOTE_ONESHOT_WALK                           = 558,
@@ -3834,7 +3833,6 @@ enum Emote : uint32
     EMOTE_ONESHOT_SPECIALATTACK2H                = 587,
     EMOTE_STATE_READ_AND_TALK                    = 588,
     EMOTE_ONESHOT_STAND_VAR1                     = 589,
-    EMOTE_REXXAR_STRANGLES_GOBLIN                = 590,
     EMOTE_ONESHOT_STAND_VAR2                     = 591,
     EMOTE_ONESHOT_DEATH                          = 592,
     EMOTE_STATE_TALKONCE                         = 595,
@@ -4077,7 +4075,14 @@ enum Emote : uint32
     EMOTE_STATE_WORK_ZULAMAN_BLACKSMITTING       = 1129,
     EMOTE_STATE_WORK_ZULAMAN_HAMMERING_SOUND     = 1131,
     EMOTE_ATTACK1H_ZONE2_BREAKING_STUFF_SOUND    = 1132,
+    EMOTE_STATE_WASTIRRING_UNSHEATH              = 1133,
+    EMOTE_STATE_FLYATTACKUNARMED                 = 1140,
     EMOTE_ONESHOT_OFFER_LOOP                     = 1141,
+    EMOTE_ONESHOT_EXCLAMATION_NOSHEATHE          = 1145,
+    EMOTE_ONESHOT_QUESTION_NOSHEATHE             = 1146,
+    EMOTE_STATE_MOUNTSPECIAL                     = 1149,
+    EMOTE_STATE_WORK_CHOPMEAT_NOSHEATHE_HOUSING  = 1151,
+    EMOTE_STATE_WORK_CHOP                        = 1152,
 };
 
 // AnimationData.db2 (6.0.2.18988)
